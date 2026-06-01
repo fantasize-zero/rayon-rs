@@ -1,0 +1,9 @@
+/target
+/dist
+/node_modules
+.vscode
+.idea
+.Ds_store
+*.lock
+pnpm-lock.yaml
+package-lock.json

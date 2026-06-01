@@ -1,0 +1,31 @@
+[package]
+name = "hash-rayon-rs"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = { version = "0.2.105", features = ["serde-serialize"] }
+rayon = { version = "1.11.0", features = ["web_spin_lock"] }
+wasm-bindgen-rayon = { version = "1.3.0", optional = true }
+md-5 = "0.10.6"
+hex = "0.4.3"
+num-complex = "0.4.0"
+once_cell = "1.7.2"
+getrandom = { version = "0.2.2", features = ["js"] }
+rand = "0.8.3"
+hsl = "0.1.1"
+js-sys = "0.3.82"
+web-sys = { version = "0.3.82", features = ["File", "Blob", "FileList", "FileReader", "Window", "HtmlInputElement", "Worker", "MessageEvent", "DedicatedWorkerGlobalScope", "console", "ProgressEvent", "Event", "Performance"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.145"
+serde-wasm-bindgen = "0.4"
+
+[features]
+parallel = ["wasm-bindgen-rayon"]
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O", "--enable-threads"] #启用线程支持
+wasm-features = ["atomics", "bulk-memory"]

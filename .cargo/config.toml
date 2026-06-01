@@ -1,0 +1,8 @@
+[target.wasm32-unknown-unknown]
+rustflags = [
+    "-C", "target-feature=+atomics,+bulk-memory",
+    "-C", "link-args=--max-memory=4294967296",
+]
+
+[unstable]
+build-std = ["std", "panic_abort"]
